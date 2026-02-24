@@ -1,25 +1,20 @@
-import logo from './logo.svg';
-import './App.css';
+import "./style.css";
+import { Routes, Route } from "react-router-dom";
 
-function App() {
+import Nav from "./components/Nav";
+import Main from "./pages/Main";
+import Currencies from "./pages/Currencies";
+import Price from "./pages/Price";
+
+export default function App() {
   return (
     <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+      <Nav />
+      <Routes>
+        <Route path="/" element={<Main />} />
+        <Route path="/currencies" element={<Currencies />} />
+        <Route path="/price/:symbol" element={<Price />} />
+      </Routes>
     </div>
   );
 }
-
-export default App;
